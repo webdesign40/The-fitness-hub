@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FITNESS HUB by AVM FITNESS GROUP | Transform Your Body in Kurla, Mumbai</title>
+  <meta name="description" content="THE FITNESS HUB by AVM FITNESS GROUP in Nehru Nagar, Kurla, Mumbai. Weight Training, Personal Training, CrossFit, HIIT, Nutrition Consulting, Adult Sports & Spa Services." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlack: '#080808',
+            brandCharcoal: '#151515',
+            brandRed: '#ED1C24',
+            brandGrey: '#B8B8B8'
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #080808;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1.02); }
+      100% { transform: scale(1.1); }
+    }
+    .animate-slowZoom {
+      animation: slowZoom 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeUp {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* Refined motion and interaction polish */
+    html { scroll-behavior: smooth; }
+    a, button, .about-info-card, .about-feature-card, .about-image-frame {
+      -webkit-tap-highlight-color: transparent;
+    }
+    a, button {
+      transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+      transition-duration: 260ms;
+      transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    .about-chip {
+      display: inline-flex; align-items: center; padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 999px;
+      background: rgba(255,255,255,.045); color: #e8e8e8;
+      font-size: 10px; font-weight: 800; letter-spacing: .13em;
+    }
+    .about-image-frame { box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+    .about-image-frame img { transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+    .about-image-frame:hover img { transform: scale(1.045); }
+    .about-info-card {
+      padding: 27px 23px; min-height: 230px; border-radius: 14px;
+      background: #080808; border: 1px solid rgba(255,255,255,.09);
+      transition: transform 350ms cubic-bezier(.2,.75,.25,1), border-color 350ms, box-shadow 350ms;
+    }
+    .about-info-card:hover {
+      transform: translateY(-8px); border-color: rgba(237,28,36,.55);
+      box-shadow: 0 18px 42px rgba(0,0,0,.28);
+    }
+    .about-icon {
+      width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+      color: #ED1C24; background: rgba(237,28,36,.1); border: 1px solid rgba(237,28,36,.22);
+      border-radius: 12px; margin-bottom: 22px;
+    }
+    .about-info-card h3, .about-feature-card h3 {
+      color: white; font-family: 'Oswald', sans-serif; font-weight: 800;
+      font-size: 16px; letter-spacing: .045em; text-transform: uppercase;
+    }
+    .about-info-card p, .about-feature-card p {
+      color: #B8B8B8; font-size: 13px; line-height: 1.75; margin-top: 9px;
+    }
+    .about-feature-card {
+      display: flex; align-items: flex-start; gap: 17px; padding: 23px;
+      background: #151515; border: 1px solid rgba(255,255,255,.09); border-radius: 13px;
+      transition: transform 320ms, border-color 320ms, background-color 320ms;
+    }
+    .about-feature-card:hover {
+      transform: translateY(-5px); border-color: rgba(237,28,36,.48); background: #191919;
+    }
+    .about-feature-card > i {
+      flex: 0 0 auto; width: 23px; height: 23px; margin-top: 2px; color: #ED1C24;
+    }
+    .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.75,.25,1); }
+    .reveal.visible { animation: revealSettle .7s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes revealSettle {
+      from { opacity: .65; transform: translateY(12px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-slowZoom,
+      .animate-fadeUp,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#080808] text-white antialiased selection:bg-[#ED1C24] selection:text-white flex flex-col min-h-screen">
+
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 will-change-transform bg-gradient-to-b from-[#080808]/95 via-[#080808]/75 to-transparent py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Official Brand Logo -->
+      <a href="#/" onclick="navigateTo(event, '/')" aria-label="THE FITNESS HUB by AVM FITNESS GROUP - Home" class="inline-flex items-center select-none focus:outline-none shrink-0">
+        <img src="assets/the-fitness-hub-logo.png" alt="THE FITNESS HUB by AVM FITNESS GROUP" class="block w-[104px] sm:w-[116px] md:w-[128px] h-auto max-h-[88px] object-contain" />
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8" id="desktop-nav"></nav>
+
+      <!-- Right: JOIN NOW Button + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openTrialModal('Start Your Transformation — Free Trial')" class="hidden sm:inline-flex items-center justify-center bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-6 py-3 rounded-lg transition-all duration-200 shadow-[0_0_24px_rgba(237,28,36,0.35)] hover:shadow-[0_0_32px_rgba(237,28,36,0.6)]">
+          JOIN NOW
+        </button>
+
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center p-3 rounded-lg bg-[#151515] border border-white/10 text-white hover:border-[#ED1C24]/60 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6" id="menu-icon-open"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden bg-[#080808] border-b border-white/10 px-4 pt-3 pb-6 space-y-1">
+      <div id="mobile-nav-links" class="space-y-1"></div>
+      <div class="pt-4 px-2">
+        <button type="button" onclick="toggleMobileMenu(false); openTrialModal('Start Your Transformation — Free Trial');" class="w-full bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase py-3.5 px-5 rounded-lg text-center">
+          JOIN NOW
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN DYNAMIC PAGE VIEWPORT
+       ======================================================================== -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- ========================================================================
+       PREMIUM DARK FOOTER (SECONDARY PLACE FOR ADDRESS & MOBILE NUMBER)
+       ======================================================================== -->
+  <footer class="bg-[#050505] border-t border-white/10 text-[#B8B8B8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+        <!-- Brand Info -->
+        <div class="lg:col-span-4 space-y-5">
+          <a href="#/" onclick="navigateTo(event, '/')" class="inline-flex items-center" aria-label="THE FITNESS HUB home">
+            <img src="assets/the-fitness-hub-logo.png"
+                 alt="THE FITNESS HUB by AVM FITNESS GROUP"
+                 class="block w-[132px] sm:w-[148px] h-auto max-h-[132px] object-contain" />
+          </a>
+          <p class="text-sm leading-relaxed text-[#B8B8B8]">
+            A premier fitness and strength destination by AVM FITNESS GROUP. Combining structured weight training, CrossFit, HIIT, personal coaching, nutrition guidance, adult sports, and spa recovery under one roof.
+          </p>
+          <div class="flex items-center gap-2 text-xs font-semibold text-white">
+            <span class="text-[#ED1C24]">★★★★★</span>
+            <span>4.8 / 5 Rated on Google (137 Verified Reviews)</span>
+          </div>
+          <div class="pt-1 flex items-center gap-3">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#151515] hover:bg-[#ED1C24] text-white text-xs font-semibold rounded-lg border border-white/10 transition-colors">Instagram</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#151515] hover:bg-[#ED1C24] text-white text-xs font-semibold rounded-lg border border-white/10 transition-colors">Facebook</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#151515] hover:bg-[#ED1C24] text-white text-xs font-semibold rounded-lg border border-white/10 transition-colors">YouTube</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2">
+          <h3 class="font-display text-sm font-bold uppercase tracking-[0.16em] text-white mb-5">QUICK LINKS</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#/" onclick="navigateTo(event, '/')" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#/about" onclick="navigateTo(event, '/about')" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#/reviews" onclick="navigateTo(event, '/reviews')" class="hover:text-white transition-colors">Reviews</a></li>
+            <li><a href="#/gallery" onclick="navigateTo(event, '/gallery')" class="hover:text-white transition-colors">Gallery</a></li>
+            <li><a href="#/contact" onclick="navigateTo(event, '/contact')" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- All 7 Services -->
+        <div class="lg:col-span-3">
+          <h3 class="font-display text-sm font-bold uppercase tracking-[0.16em] text-white mb-5">OUR SERVICES</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Weight Training</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Personal Training</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">CrossFit</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">HIIT Exercise Classes</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Nutrition Consulting</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Adult Sports</a></li>
+            <li><a href="#/services" onclick="navigateTo(event, '/services')" class="hover:text-white transition-colors">Spa Services</a></li>
+          </ul>
+        </div>
+
+        <!-- Visit & Hours (Secondary Place for Address & Mobile Number) -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="font-display text-sm font-bold uppercase tracking-[0.16em] text-white mb-5">VISIT & HOURS</h3>
+          <div class="flex items-start gap-3 text-sm">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#ED1C24] shrink-0 mt-1"></i>
+            <span>First Floor, Serene Shelter, Mass Building, B Wing, Kurla, Nehru Nagar, Mumbai, Maharashtra 400024, India.</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm">
+            <i data-lucide="phone" class="w-4 h-4 text-[#ED1C24] shrink-0"></i>
+            <a href="tel:+918108884757" class="text-white hover:text-[#ED1C24] font-semibold">+91 81088 84757</a>
+          </div>
+          <div class="flex items-start gap-3 text-sm">
+            <i data-lucide="clock" class="w-4 h-4 text-[#ED1C24] shrink-0 mt-1"></i>
+            <div class="space-y-1">
+              <p><span class="text-white font-medium">Monday to Saturday:</span> 6:00 AM to 11:30 PM</p>
+              <p><span class="text-white font-medium">Sunday:</span> 6:00 AM to 10:00 PM</p>
+            </div>
+          </div>
+          <div class="pt-2">
+            <a href="https://maps.app.goo.gl/JBDGLJNKLt1DmU4aA?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#ED1C24] hover:underline">
+              <span>VIEW ON GOOGLE MAPS</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8B8B8]">
+        <p>© 2026 THE FITNESS HUB by AVM FITNESS GROUP. All rights reserved.</p>
+        <p>Kurla, Nehru Nagar, Mumbai</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING WHATSAPP BUTTON
+       ======================================================================== -->
+  <a href="https://wa.me/918108884757?text=Hello%20THE%20FITNESS%20HUB!%20I%20would%20like%20to%20book%20a%20free%20trial%20session." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 bg-[#151515] hover:bg-[#ED1C24] text-white border border-white/15 hover:border-[#ED1C24] px-4 py-3 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 group">
+    <i data-lucide="message-circle" class="w-5 h-5 text-[#ED1C24] group-hover:text-white transition-colors"></i>
+    <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider">WhatsApp Us</span>
+  </a>
+
+  <!-- ========================================================================
+       FREE TRIAL / JOIN MODAL
+       ======================================================================== -->
+  <div id="trial-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg bg-[#151515] border border-white/15 rounded-xl p-6 sm:p-8 shadow-2xl">
+      <button type="button" onclick="closeTrialModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 text-[#B8B8B8] hover:text-white bg-[#080808] rounded-lg border border-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24] mb-2">
+        <span class="w-2 h-2 rounded-full bg-[#ED1C24]"></span>
+        <span>THE FITNESS HUB • AVM FITNESS GROUP</span>
+      </div>
+
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+        BOOK YOUR FREE TRIAL
+      </h3>
+      <p class="text-sm text-[#B8B8B8] mt-2 leading-relaxed">
+        Experience the gym floor, discuss your fitness goals, and start with a clear plan. Fill in your details below to connect on WhatsApp.
+      </p>
+
+      <div id="modal-error" class="hidden mt-4 p-3 bg-[#ED1C24]/15 border border-[#ED1C24]/50 rounded-lg text-xs text-white"></div>
+
+      <form onsubmit="submitTrialModal(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#B8B8B8] mb-1.5">Your Full Name *</label>
+          <input type="text" id="modal-name" placeholder="Enter your name" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#B8B8B8] mb-1.5">Phone / WhatsApp Number *</label>
+          <input type="tel" id="modal-phone" placeholder="Enter your mobile number" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#B8B8B8] mb-1.5">Primary Interest</label>
+            <select id="modal-goal" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-3.5 py-3 text-sm text-white focus:outline-none">
+              <option value="Weight Training">Weight Training</option>
+              <option value="Personal Training">Personal Training</option>
+              <option value="CrossFit">CrossFit</option>
+              <option value="HIIT Exercise Classes">HIIT Exercise Classes</option>
+              <option value="Nutrition Consulting">Nutrition Consulting</option>
+              <option value="Adult Sports">Adult Sports</option>
+              <option value="Spa Services">Spa Services</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#B8B8B8] mb-1.5">Preferred Slot</label>
+            <select id="modal-time" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-3.5 py-3 text-sm text-white focus:outline-none">
+              <option value="Morning (6:00 AM – 11:00 AM)">Morning (6:00 AM – 11:00 AM)</option>
+              <option value="Afternoon (11:00 AM – 5:00 PM)">Afternoon (11:00 AM – 5:00 PM)</option>
+              <option value="Evening (5:00 PM – 11:30 PM)">Evening (5:00 PM – 11:30 PM)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold uppercase tracking-[0.1em] text-sm py-3.5 px-6 rounded-lg flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>SEND VIA WHATSAPP</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SERVICE DETAIL MODAL
+       ======================================================================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="service-modal-content" class="relative w-full max-w-2xl bg-[#151515] border border-white/15 rounded-xl overflow-hidden shadow-2xl"></div>
+  </div>
+
+  <!-- ========================================================================
+       GALLERY LIGHTBOX MODAL
+       ======================================================================== -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black" role="dialog" aria-modal="true">
+    <div onclick="event.stopPropagation()" id="lightbox-content" class="relative max-w-5xl w-full bg-[#151515] border border-white/15 rounded-xl overflow-hidden"></div>
+  </div>
+
+  <!-- ========================================================================
+       VIDEO PLAYER MODAL
+       ======================================================================== -->
+  <div id="video-modal" onclick="closeVideoModal()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black" role="dialog" aria-modal="true">
+    <div onclick="event.stopPropagation()" id="video-modal-content" class="relative max-w-4xl w-full bg-[#151515] border border-white/15 rounded-xl overflow-hidden"></div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & ROUTING LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * CENTRALIZED CONFIGURATION
+     * Easy to replace gallery photos/videos later with Google Drive hosted URLs.
+     */
+    const SITE_CONFIG = {
+      brand: {
+        name: 'THE FITNESS HUB',
+        parent: 'AVM FITNESS GROUP',
+        phoneDisplay: '+91 81088 84757',
+        phoneRaw: '918108884757',
+        whatsappNumber: '918108884757',
+        address: 'First Floor, Serene Shelter, Mass Building, B Wing, Kurla, Nehru Nagar, Mumbai, Maharashtra 400024, India.',
+        googleMapsUrl: 'https://maps.app.goo.gl/JBDGLJNKLt1DmU4aA?g_st=ac',
+        googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Serene%20Shelter%20Mass%20Building%20Nehru%20Nagar%20Kurla%20Mumbai%20400024&t=&z=16&ie=UTF8&iwloc=&output=embed',
+        ratingText: '4.8 / 5 Rated on Google (137 Verified Reviews)',
+        hours: [
+          { days: 'Monday to Saturday', time: '6:00 AM to 11:30 PM' },
+          { days: 'Sunday', time: '6:00 AM to 10:00 PM' }
+        ]
+      },
+      images: {
+        heroBg: 'https://images.pexels.com/photos/17959564/pexels-photo-17959564.jpeg',
+        problemSplit: 'https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=1400',
+        aboutMain: 'assets/about-client.jpg?cs=srgb&dl=pexels-ketut-subiyanto-4804341.jpg&fm=jpg',
+        aboutCommunity: 'assets/about c.jpg?auto=compress&cs=tinysrgb&w=1400',
+        finalCtaBg: 'https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=2000'
+      },
+      heroSolutions: [
+        {
+          label: 'Working out without results?',
+          title: 'Structured Strength & Progression',
+          fix: 'Replace random exercises with a clear, progressive training routine guided by coaches who track your form and effort.'
+        },
+        {
+          label: 'Confused about where to start?',
+          title: '1-on-1 Guidance & Floor Support',
+          fix: 'Get personal orientation, exercise demonstrations, and practical nutrition advice tailored to your current fitness level.'
+        },
+        {
+          label: 'Struggling to stay consistent?',
+          title: 'High-Energy Classes & Extended Hours',
+          fix: 'Stay motivated with CrossFit, HIIT, and Adult Sports — plus flexible daily timings from 6:00 AM to 11:30 PM.'
+        }
+      ],
+      services: [
+        {
+          id: 'weight-training',
+          name: 'Weight Training',
+          category: 'Strength & Hypertrophy',
+          shortDesc: 'Structured resistance training designed to build lean muscle, increase raw strength, and improve posture.',
+          fullDesc: 'Whether you are picking up a barbell for the first time or pushing past a strength plateau, our weight training floor gives you the space, structure, and coaching guidance needed to train safely and progressively.',
+          focusAreas: ['Progressive overload programming', 'Free weights & machine resistance', 'Form correction & injury prevention'],
+          image: 'https://images.pexels.com/photos/1431282/pexels-photo-1431282.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        },
+        {
+          id: 'personal-training',
+          name: 'Personal Training',
+          category: '1-on-1 Coaching',
+          shortDesc: 'Dedicated one-on-one coaching tailored to your body, schedule, and personal fitness goals.',
+          fullDesc: 'Stop guessing what to do in the gym. Our personal training sessions pair you directly with a dedicated coach who plans your workouts, tracks your progress, and keeps you accountable every step of the way.',
+          focusAreas: ['Individualized workout roadmap', 'Real-time technique feedback', 'Consistent accountability & tracking'],
+          image: 'https://images.pexels.com/photos/6456140/pexels-photo-6456140.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        },
+        {
+          id: 'crossfit',
+          name: 'CrossFit',
+          category: 'Functional Conditioning',
+          shortDesc: 'High-energy functional movements that build real-world stamina, power, and athletic resilience.',
+          fullDesc: 'Combine functional strength, conditioning, and athletic movement patterns in an energetic group setting. Workouts are scalable to your current fitness level so you are always challenged without feeling overwhelmed.',
+          focusAreas: ['Full-body functional strength', 'Cardiovascular endurance', 'Scalable intensity for all levels'],
+          image: 'https://images.pexels.com/photos/39219698/pexels-photo-39219698.jpeg?cs=srgb&dl=pexels-tima-miroshnichenko-6390240.jpg&fm=jpg'
+        },
+        {
+          id: 'hiit-classes',
+          name: 'HIIT Exercise Classes',
+          category: 'Metabolic Conditioning',
+          shortDesc: 'Focused, high-intensity interval sessions built to burn calories and boost cardiovascular fitness fast.',
+          fullDesc: 'Short on time but serious about results? Our HIIT classes alternate bursts of focused effort with active recovery to keep your heart rate elevated and maximize energy output in every session.',
+          focusAreas: ['High-calorie burn sessions', 'Athletic agility & stamina', 'Motivating group energy'],
+          image: 'https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        },
+        {
+          id: 'nutrition-consulting',
+          name: 'Nutrition Consulting',
+          category: 'Sustainable Fueling',
+          shortDesc: 'Practical, sustainable nutrition guidance that complements your workouts without extreme crash diets.',
+          fullDesc: 'Training is only half the equation. Our nutrition consulting helps you understand portion balance, daily protein targets, and realistic meal habits suited to your daily routine.',
+          focusAreas: ['Goal-aligned meal structure', 'Fat loss & muscle gain support', 'Practical, everyday food habits'],
+          image: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        },
+        {
+          id: 'adult-sports',
+          name: 'Adult Sports',
+          category: 'Active Recreation & Agility',
+          shortDesc: 'Dynamic sports-based conditioning and active play to keep fitness engaging, competitive, and fun.',
+          fullDesc: 'Stay active beyond traditional gym routines. Our adult sports sessions bring agility, coordination, and team spirit together so you look forward to moving your body every week.',
+          focusAreas: ['Agility, speed & coordination', 'Stress-relieving active play', 'Community camaraderie'],
+          image: 'https://images.pexels.com/photos/3764011/pexels-photo-3764011.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        },
+        {
+          id: 'spa-services',
+          name: 'Spa Services',
+          category: 'Recovery & Wellness',
+          shortDesc: 'Dedicated post-workout relaxation and recovery support to help your muscles recharge.',
+          fullDesc: 'Hard training demands proper recovery. Unwind after intense sessions with our spa services designed to ease muscle tension, support circulation, and leave you refreshed for your next workout.',
+          focusAreas: ['Post-training muscle relaxation', 'Stress reduction & recovery', 'Complete mind-body refresh'],
+          image: 'https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=1200'
+        }
+      ],
+      reviews: [
+        {
+          id: 'rev-1',
+          author: 'Rohan M.',
+          tag: 'Google Review • Kurla',
+          quote: 'Clean workout floor, solid weight training setup, and trainers who actually pay attention to your posture. Staying consistent has become much easier since joining here.'
+        },
+        {
+          id: 'rev-2',
+          author: 'Siddharth K.',
+          tag: 'Google Review • Nehru Nagar',
+          quote: 'Great atmosphere for serious strength training and HIIT sessions. The extended timings up to 11:30 PM make it super convenient after office hours.'
+        },
+        {
+          id: 'rev-3',
+          author: 'Amit P.',
+          tag: 'Google Review • Mumbai',
+          quote: 'Very supportive coaching team and positive gym crowd. Whether you are a beginner or lifting regularly, you get proper guidance without feeling intimidated.'
+        }
+      ],
+      gallery: {
+        photos: [
+          { id: 'photo-1', url: 'assets/gallery/image1.jpg' },
+          { id: 'photo-2', url: 'assets/gallery/image2.jpg' },
+          { id: 'photo-3', url: 'assets/gallery/image3.jpg' },
+          { id: 'photo-4', url: 'assets/gallery/image4.jpg' },
+          { id: 'photo-5', url: 'assets/gallery/image5.jpg' },
+          { id: 'photo-6', url: 'assets/gallery/image6.jpg' },
+          { id: 'photo-7', url: 'assets/gallery/image7.jpg' },
+          { id: 'photo-8', url: 'assets/gallery/image8.jpg' },
+          { id: 'photo-9', url: 'assets/gallery/image9.jpg' },
+          { id: 'photo-10', url: 'assets/gallery/image10.jpg' },
+          { id: 'photo-11', url: 'assets/gallery/image11.jpg' },
+          { id: 'photo-12', url: 'assets/gallery/image12.jpg' },
+          { id: 'photo-13', url: 'assets/gallery/image13.jpg' },
+          { id: 'photo-14', url: 'assets/gallery/image14.jpg' },
+          { id: 'photo-15', url: 'assets/gallery/image15.jpg' }
+        ],
+        videos: [
+          { id: 'video-1', thumbnail: 'assets/gallery/video1_thumb.jpg', videoUrl: 'assets/gallery/video1.mp4' },
+          { id: 'video-2', thumbnail: 'assets/gallery/video2_thumb.jpg', videoUrl: 'assets/gallery/video2.mp4' },
+          { id: 'video-3', thumbnail: 'assets/gallery/video3_thumb.jpg', videoUrl: 'assets/gallery/video3.mp4' }
+        ]
+      }
+    };
+
+    const NAV_ITEMS = [
+      { label: 'HOME', path: '/' },
+      { label: 'ABOUT', path: '/about' },
+      { label: 'SERVICES', path: '/services' },
+      { label: 'REVIEWS', path: '/reviews' },
+      { label: 'GALLERY', path: '/gallery' },
+      { label: 'CONTACT', path: '/contact' }
+    ];
+
+    let state = {
+      route: '/',
+      heroGoalIndex: 0,
+      galleryTab: 'GYM PHOTOS',
+      gallerySubFilter: 'ALL',
+      contactChannel: 'whatsapp'
+    };
+
+    function getWhatsAppUrl(msg) {
+      const defaultMsg = 'Hello THE FITNESS HUB! I visited your website and would like to know more about joining and booking a free trial session.';
+      return `https://wa.me/${SITE_CONFIG.brand.whatsappNumber}?text=${encodeURIComponent(msg || defaultMsg)}`;
+    }
+
+    function normalizeRoute(raw) {
+      const clean = (raw || '').replace(/^#/, '').replace(/\/+$/, '') || '/';
+      return NAV_ITEMS.some((i) => i.path === clean) ? clean : '/';
+    }
+
+    function navigateTo(event, path) {
+      if (event) event.preventDefault();
+      const target = normalizeRoute(path);
+      window.location.hash = target === '/' ? '' : target;
+      state.route = target;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav-links');
+
+      desktopNav.innerHTML = NAV_ITEMS.map((item) => {
+        const active = state.route === item.path;
+        return `
+          <a href="#${item.path}" onclick="navigateTo(event, '${item.path}')" class="relative text-xs font-bold tracking-[0.15em] py-2 transition-colors duration-200 ${active ? 'text-white' : 'text-[#B8B8B8] hover:text-white'}">
+            ${item.label}
+            <span class="absolute bottom-0 left-0 h-[2px] bg-[#ED1C24] transition-all duration-300 ${active ? 'w-full' : 'w-0'}"></span>
+          </a>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map((item) => {
+        const active = state.route === item.path;
+        return `
+          <a href="#${item.path}" onclick="toggleMobileMenu(false); navigateTo(event, '${item.path}')" class="flex items-center justify-between px-4 py-3.5 rounded-lg text-sm font-bold tracking-[0.14em] transition-colors ${active ? 'bg-[#151515] text-white border-l-4 border-[#ED1C24]' : 'text-[#B8B8B8] hover:text-white hover:bg-[#151515]/60'}">
+            <span>${item.label}</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 ${active ? 'text-[#ED1C24]' : 'text-white/30'}"></i>
+          </a>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       PAGE RENDERERS
+       ======================================================================== */
+    function renderHomePage() {
+      const activeHurdle = SITE_CONFIG.heroSolutions[state.heroGoalIndex];
+      const problems = [
+        'Not seeing results despite regular workouts.',
+        'Confused about which exercises to perform.',
+        'Struggling to stay consistent.',
+        'Wanting to build muscle and strength.',
+        'Looking for professional fitness guidance.'
+      ];
+      const features = [
+        { icon: 'compass', title: 'Expert Guidance', desc: 'Personal attention and proper fitness guidance so every rep moves you closer to your goal.' },
+        { icon: 'flame', title: 'Training Variety', desc: 'Multiple training styles for different fitness goals, from Weight Training and CrossFit to HIIT and Adult Sports.' },
+        { icon: 'dumbbell', title: 'Strength Training', desc: 'Focused workouts for strength and muscle development built around safe, progressive programming.' },
+        { icon: 'users', title: 'Fitness Community', desc: 'A motivating environment that encourages consistency and keeps you showing up week after week.' },
+        { icon: 'clock', title: 'Convenient Timings', desc: 'Long operating hours throughout the week — 6:00 AM to 11:30 PM Mon–Sat, and 6:00 AM to 10:00 PM on Sundays.' }
+      ];
+
+      return `
+        <div class="animate-fadeUp">
+          <!-- 1. PREMIUM HERO: CLEAN IMAGE LEFT, CONTENT RIGHT -->
+          <section class="relative pt-28 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-[#080808]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-14 items-center">
+                <div class="reveal">
+                  <div class="rounded-2xl overflow-hidden border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,.5)]">
+                    <img src="${SITE_CONFIG.images.heroBg}" alt="Fitness training at the gym" class="block w-full h-[390px] sm:h-[520px] lg:h-[590px] object-cover object-center" />
+                  </div>
+                </div>
+                <div class="reveal lg:py-8">
+                  <span class="inline-flex items-center gap-2 rounded-full border border-[#ED1C24]/40 bg-[#ED1C24]/10 px-4 py-2 text-[11px] sm:text-xs font-bold tracking-[.18em] uppercase text-white">
+                    <span class="w-2 h-2 rounded-full bg-[#ED1C24]"></span> AVM FITNESS GROUP • KURLA, MUMBAI
+                  </span>
+                  <h1 class="mt-6 font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold uppercase leading-[1.04] tracking-tight text-white">
+                    STRONGER EVERY DAY.<br><span class="text-[#ED1C24]">BETTER FOR LIFE.</span>
+                  </h1>
+                  <p class="mt-6 text-base sm:text-lg text-white/90 leading-relaxed font-semibold">
+                    Your goals deserve more than an ordinary workout. They deserve the right space, expert support, and a team that pushes you forward.
+                  </p>
+                  <p class="mt-4 text-sm sm:text-base text-[#B8B8B8] leading-7">
+                    At THE FITNESS HUB, build strength, improve stamina, and create healthy habits with focused weight training, personal coaching, CrossFit, HIIT, and a motivating fitness community. Start at your level. Progress at your pace. Make every session count.
+                  </p>
+                  <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="openTrialModal('Book Your Free Fitness Trial')" class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#ED1C24] hover:bg-[#c8141b] px-7 py-4 text-sm font-bold tracking-[.12em] uppercase text-white shadow-[0_0_28px_rgba(237,28,36,.3)] transition-all">
+                      START YOUR JOURNEY <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="navigateTo(event, '/services')" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-[#151515] px-7 py-4 text-sm font-bold tracking-[.12em] uppercase text-white hover:border-[#ED1C24] transition-all">
+                      EXPLORE PROGRAMS
+                    </button>
+                  </div>
+                  <div class="mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
+                    <div><div class="font-display text-2xl sm:text-3xl text-white">01</div><div class="mt-1 text-[10px] sm:text-xs uppercase tracking-wider text-[#B8B8B8]">Train with purpose</div></div>
+                    <div><div class="font-display text-2xl sm:text-3xl text-white">02</div><div class="mt-1 text-[10px] sm:text-xs uppercase tracking-wider text-[#B8B8B8]">Build real strength</div></div>
+                    <div><div class="font-display text-2xl sm:text-3xl text-white">03</div><div class="mt-1 text-[10px] sm:text-xs uppercase tracking-wider text-[#B8B8B8]">Stay consistent</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. CUSTOMER PROBLEM & SOLUTION SECTION -->
+          <section class="py-20 lg:py-28 bg-[#080808] border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+                <div class="lg:col-span-6 reveal">
+                  <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">WE UNDERSTAND THE STRUGGLE</span>
+                  <h2 class="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white leading-[1.05]">
+                    WHAT’S STOPPING YOU FROM GETTING FIT?
+                  </h2>
+                  <p class="mt-4 text-base text-[#B8B8B8] leading-relaxed">
+                    Most people don’t quit because they lack willpower. They stall because they’re working hard without a clear plan or the right environment around them. Sound familiar?
+                  </p>
+
+                  <ul class="mt-7 space-y-3.5">
+                    ${problems.map((problem, idx) => `
+                      <li class="flex items-start gap-3.5 p-4 bg-[#151515] border border-white/10 rounded-lg hover:border-[#ED1C24]/40 transition-colors">
+                        <span class="w-6 h-6 rounded-md bg-[#ED1C24]/15 border border-[#ED1C24]/40 text-[#ED1C24] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">0${idx + 1}</span>
+                        <span class="text-sm sm:text-base text-white/95 font-medium">${problem}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="lg:col-span-6 reveal">
+                  <div class="relative bg-[#151515] border border-white/10 rounded-xl overflow-hidden">
+                    <div class="relative h-72 sm:h-80 overflow-hidden">
+                      <img src="${SITE_CONFIG.images.problemSplit}" alt="Focused male strength training" class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/30 to-transparent"></div>
+                      <div class="absolute bottom-4 left-6">
+                        <span class="inline-block bg-[#ED1C24] text-white text-[11px] font-bold tracking-[0.16em] uppercase px-3 py-1 rounded-md">THE SOLUTION</span>
+                      </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 lg:p-10">
+                      <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-white leading-tight">
+                        LET’S MAKE YOUR FITNESS GOALS HAPPEN.
+                      </h3>
+                      <p class="mt-4 text-base text-[#B8B8B8] leading-relaxed">
+                        At <strong class="text-white">THE FITNESS HUB</strong>, we replace guesswork with structure. Whether you need one-on-one personal training, progressive weight training, high-energy HIIT and CrossFit classes, or practical nutrition consulting, our team meets you where you are and helps you build momentum that lasts.
+                      </p>
+
+                      <div class="mt-7 flex flex-col sm:flex-row gap-3.5">
+                        <button type="button" onclick="openTrialModal('Start Your Fitness Plan')" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2">
+                          <span>BOOK A FREE TRIAL</span>
+                          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="navigateTo(event, '/services')" class="bg-[#080808] hover:bg-white/5 border border-white/15 text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-6 py-3.5 rounded-lg transition-colors text-center">
+                          EXPLORE SERVICES
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. WHY CHOOSE THE FITNESS HUB -->
+          <section class="py-20 lg:py-28 bg-[#151515] border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl reveal">
+                <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">BUILT AROUND YOUR PROGRESS</span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white">WHY CHOOSE THE FITNESS HUB</h2>
+                <p class="mt-4 text-base text-[#B8B8B8] leading-relaxed">Everything inside our facility is focused on helping everyday people train consistently, safely, and effectively.</p>
+              </div>
+
+              <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${features.map((card) => `
+                  <div class="reveal h-full bg-[#080808] border border-white/10 hover:border-[#ED1C24]/60 rounded-xl p-7 transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-lg bg-[#151515] border border-white/10 group-hover:border-[#ED1C24] group-hover:bg-[#ED1C24]/10 flex items-center justify-center transition-colors">
+                      <i data-lucide="${card.icon}" class="w-6 h-6 text-[#ED1C24]"></i>
+                    </div>
+                    <h3 class="mt-6 font-display text-xl font-bold uppercase tracking-wide text-white">${card.title}</h3>
+                    <p class="mt-3 text-sm sm:text-base text-[#B8B8B8] leading-relaxed">${card.desc}</p>
+                  </div>
+                `).join('')}
+
+                <div class="reveal h-full bg-gradient-to-br from-[#ED1C24] to-[#b51218] rounded-xl p-7 flex flex-col justify-between text-white">
+                  <div>
+                    <span class="text-xs font-bold tracking-[0.18em] uppercase text-white/85">EXPERIENCE IT FIRSTHAND</span>
+                    <h3 class="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight">READY TO SEE THE FLOOR IN PERSON?</h3>
+                    <p class="mt-3 text-sm text-white/90 leading-relaxed">Drop by during our extended daily hours or schedule a complimentary trial session with our team.</p>
+                  </div>
+                  <div class="mt-6 pt-5 border-t border-white/20 flex items-center justify-between">
+                    <button type="button" onclick="navigateTo(event, '/contact')" class="inline-flex items-center gap-2 font-display font-bold text-sm uppercase tracking-[0.12em] text-white hover:underline">
+                      <span>GET DIRECTIONS</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-white/90">6 AM – 11:30 PM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. SERVICES PREVIEW BAND -->
+          <section class="py-20 lg:py-28 bg-[#080808] border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                  <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">WHAT WE OFFER</span>
+                  <h2 class="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white">TRAINING & RECOVERY SERVICES</h2>
+                </div>
+                <button type="button" onclick="navigateTo(event, '/services')" class="inline-flex items-center gap-2 text-sm font-display font-bold uppercase tracking-[0.12em] text-white hover:text-[#ED1C24] transition-colors">
+                  <span>VIEW ALL 7 SERVICES</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-[#ED1C24]"></i>
+                </button>
+              </div>
+
+              <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${SITE_CONFIG.services.slice(0, 4).map((service) => `
+                  <div onclick="navigateTo(event, '/services')" class="reveal cursor-pointer group bg-[#151515] border border-white/10 hover:border-[#ED1C24]/60 rounded-xl overflow-hidden flex flex-col h-full transition-all duration-300">
+                    <div class="relative h-52 overflow-hidden">
+                      <img src="${service.image}" alt="${service.name}" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#ED1C24]">${service.category}</span>
+                        <h3 class="mt-1.5 font-display text-xl font-bold uppercase text-white group-hover:text-[#ED1C24] transition-colors">${service.name}</h3>
+                        <p class="mt-2.5 text-sm text-[#B8B8B8] leading-relaxed">${service.shortDesc}</p>
+                      </div>
+                      <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white">
+                        <span>LEARN MORE</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-[#ED1C24] group-hover:translate-x-1 transition-transform"></i>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. VERIFIED GOOGLE REVIEWS PREVIEW BAND -->
+          <section class="py-20 lg:py-24 bg-[#151515] border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                  <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">MEMBER FEEDBACK</span>
+                  <h2 class="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white">TRUSTED BY OUR LOCAL COMMUNITY</h2>
+                  <p class="mt-3 text-base text-[#B8B8B8]">${SITE_CONFIG.brand.ratingText}</p>
+                </div>
+                <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-xs tracking-[0.12em] uppercase px-5 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors">
+                  <span>VIEW ALL REVIEWS ON GOOGLE MAPS</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+
+              <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${SITE_CONFIG.reviews.map((rev) => `
+                  <div class="reveal h-full bg-[#080808] border border-white/10 rounded-xl p-7 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <span class="text-[#ED1C24] text-base">★★★★★</span>
+                        <i data-lucide="quote" class="w-5 h-5 text-white/20"></i>
+                      </div>
+                      <p class="mt-5 text-sm sm:text-base text-white/90 leading-relaxed">“${rev.quote}”</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                      <div class="font-display text-base font-bold uppercase text-white">${rev.author}</div>
+                      <div class="text-xs text-[#B8B8B8]">${rev.tag}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. FINAL HOMEPAGE CTA -->
+          <section class="relative py-24 lg:py-32 overflow-hidden bg-[#080808] border-t border-white/10">
+            <div class="absolute inset-0">
+              <img src="${SITE_CONFIG.images.finalCtaBg}" alt="Male athlete barbell training" class="w-full h-full object-cover object-center opacity-35" />
+              <div class="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/85 to-[#080808]/75"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <div class="reveal max-w-3xl mx-auto">
+                <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24] mb-3">TAKE THE FIRST STEP</span>
+                <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.02]">
+                  STOP WAITING FOR THE RIGHT TIME.<br />
+                  <span class="text-[#ED1C24]">START TODAY.</span>
+                </h2>
+                <p class="mt-5 text-lg sm:text-xl text-[#B8B8B8] leading-relaxed">
+                  Your fitness journey doesn’t need to start perfectly. It just needs to start.
+                </p>
+
+                <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <button type="button" onclick="openTrialModal('Join THE FITNESS HUB')" class="w-full sm:w-auto bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-base tracking-[0.12em] uppercase px-9 py-4 rounded-lg transition-all shadow-[0_0_28px_rgba(237,28,36,0.4)]">
+                    JOIN NOW
+                  </button>
+                  <button type="button" onclick="navigateTo(event, '/contact')" class="w-full sm:w-auto bg-[#151515] hover:bg-white hover:text-[#080808] text-white border border-white/25 font-display font-bold text-base tracking-[0.12em] uppercase px-9 py-4 rounded-lg transition-all">
+                    CONTACT US
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderAboutPage() {
+      return `
+        <div class="pt-28 pb-24 bg-[#080808] animate-fadeUp">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 border-b border-white/10">
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">ABOUT THE FITNESS HUB • AVM FITNESS GROUP</span>
+            <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white max-w-4xl leading-[1.02]">
+              DRIVEN BY PASSION. BUILT FOR TRANSFORMATION.
+            </h1>
+            <p class="mt-5 text-lg text-[#B8B8B8] max-w-3xl leading-relaxed">
+              Opened in August 2025, THE FITNESS HUB brings a high-end, transformation-focused workout experience to Kurla East. Built around the belief “driven by passion, not profit,” our goal is to make quality training and recovery accessible to our community.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="about-chip">KURLA EAST</span>
+              <span class="about-chip">3,500–4,000 SQ. FT.</span>
+              <span class="about-chip">AVM FITNESS GROUP</span>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-6 reveal">
+                <div class="relative rounded-xl overflow-hidden border border-white/10 about-image-frame">
+                  <img src="${SITE_CONFIG.images.aboutMain}" alt="THE FITNESS HUB training facility" class="block w-full h-[430px] object-cover object-center" />
+                  <div class="absolute bottom-4 left-4 right-4 p-4 rounded-lg bg-black/75 backdrop-blur-sm border border-white/10">
+                    <p class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">FOUNDER & OWNER</p>
+                    <p class="mt-1 text-xl font-display font-extrabold uppercase text-white">Arman Ansari</p>
+                    <p class="text-sm text-[#B8B8B8]">Mumbai Shree 2020 • Men's Physique Winner</p>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-6 space-y-6 reveal">
+                <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">OUR FOUNDER & STORY</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white">A PASSION FOR FITNESS. A SPACE FOR EVERY GOAL.</h2>
+                <p class="text-base text-[#B8B8B8] leading-relaxed">
+                  Founded by Arman Ansari, winner of the Mumbai Shree 2020 Men's Physique title, THE FITNESS HUB is operated in association with AVM FITNESS GROUP. The gym opened in August 2025 with a clear purpose: to create a premium training environment focused on real progress, expert guidance, and community.
+                </p>
+                <p class="text-base text-[#B8B8B8] leading-relaxed">
+                  Located in Nehru Nagar, Kurla East, approximately 200 metres from Kurla Station, the facility is designed for people who want to train with purpose—whether their goal is strength, fat loss, or building muscle.
+                </p>
+                <div class="p-5 bg-[#151515] border border-[#ED1C24]/30 rounded-xl">
+                  <p class="text-[#ED1C24] font-display font-bold uppercase text-sm tracking-wider">OUR MOTTO</p>
+                  <p class="mt-2 text-2xl sm:text-3xl font-display font-extrabold uppercase text-white">“Driven by passion, not profit.”</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-[#151515] border-y border-white/10 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-10 reveal">
+                <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">THE SPACE & EQUIPMENT</span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold uppercase text-white">ROOM TO TRAIN. EQUIPMENT TO PROGRESS.</h2>
+                <p class="mt-4 text-base text-[#B8B8B8] leading-relaxed">Our single-level facility spans approximately 3,500 to 4,000 sq. ft., bringing together dedicated strength, cardio, and functional training zones.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="reveal about-info-card">
+                  <span class="about-icon"><i data-lucide="dumbbell" class="w-6 h-6"></i></span>
+                  <h3>IMPORTED USA MACHINERY</h3>
+                  <p>Purposeful equipment alongside free weights and power racks for strength and muscle-building sessions.</p>
+                </div>
+                <div class="reveal about-info-card">
+                  <span class="about-icon"><i data-lucide="activity" class="w-6 h-6"></i></span>
+                  <h3>CARDIO SECTION</h3>
+                  <p>A dedicated area to support endurance, conditioning, and everyday fitness goals.</p>
+                </div>
+                <div class="reveal about-info-card">
+                  <span class="about-icon"><i data-lucide="footprints" class="w-6 h-6"></i></span>
+                  <h3>OPEN TURF ZONE</h3>
+                  <p>Functional training space equipped with kettlebells, battle ropes, and room for dynamic movement.</p>
+                </div>
+                <div class="reveal about-info-card">
+                  <span class="about-icon"><i data-lucide="map-pin" class="w-6 h-6"></i></span>
+                  <h3>CONVENIENT LOCATION</h3>
+                  <p>In Nehru Nagar, Kurla East, around 200 metres from Kurla Station.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="max-w-3xl mb-10 reveal">
+              <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">AMENITIES & PROGRAMS</span>
+              <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold uppercase text-white">MORE THAN A WORKOUT.</h2>
+              <p class="mt-4 text-base text-[#B8B8B8] leading-relaxed">From expert coaching to dedicated recovery spaces, the experience is designed to support every part of your fitness journey.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div class="reveal about-feature-card"><i data-lucide="user-round-check"></i><div><h3>CERTIFIED PERSONAL TRAINERS</h3><p>Guidance and programs for strength, fat loss, and muscle building.</p></div></div>
+              <div class="reveal about-feature-card"><i data-lucide="waves"></i><div><h3>STEAM & RECOVERY</h3><p>Steam room and separate male and female recovery rooms.</p></div></div>
+              <div class="reveal about-feature-card"><i data-lucide="trophy"></i><div><h3>DEDICATED POSING ROOM</h3><p>A private space for physique practice and posing preparation.</p></div></div>
+              <div class="reveal about-feature-card"><i data-lucide="lock"></i><div><h3>MEMBER CONVENIENCE</h3><p>Dedicated lockers, Wi-Fi, and free parking for members.</p></div></div>
+              <div class="reveal about-feature-card"><i data-lucide="users"></i><div><h3>EXCLUSIVE WOMEN'S TIMINGS</h3><p>Dedicated timings to help women train with comfort and confidence.</p></div></div>
+              <div class="reveal about-feature-card"><i data-lucide="target"></i><div><h3>GOAL-FOCUSED PROGRAMS</h3><p>Training support tailored to your personal strength and body transformation goals.</p></div></div>
+            </div>
+          </section>
+
+          <section class="bg-[#151515] border-y border-white/10 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+              <div class="reveal max-w-2xl">
+                <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">YOUR NEXT CHAPTER STARTS HERE</span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold uppercase text-white">READY TO TRAIN WITH PURPOSE?</h2>
+                <p class="mt-3 text-base text-[#B8B8B8] leading-relaxed">Visit THE FITNESS HUB in Kurla East and take the first step towards your transformation.</p>
+              </div>
+              <div class="reveal flex flex-wrap gap-4">
+                <button type="button" onclick="openTrialModal('Book a Free Gym Visit & Trial')" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-4 rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-900/20">BOOK A FREE TRIAL</button>
+                <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#080808] hover:bg-white/10 border border-white/15 text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-4 rounded-lg transition-all duration-300 inline-flex items-center gap-2 hover:-translate-y-1"><span>GET DIRECTIONS</span><i data-lucide="external-link" class="w-4 h-4 text-[#ED1C24]"></i></a>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderServicesPage() {
+      return `
+        <div class="pt-28 pb-24 bg-[#080808] animate-fadeUp">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 border-b border-white/10">
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">OUR PROGRAMS & FACILITIES</span>
+            <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white">TRAINING, NUTRITION & RECOVERY SERVICES</h1>
+            <p class="mt-4 text-lg text-[#B8B8B8] max-w-3xl leading-relaxed">
+              Explore all seven core offerings at THE FITNESS HUB. Whether your focus is building strength, improving stamina, playing adult sports, or recovering after intense sessions, we have a dedicated path for you.
+            </p>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${SITE_CONFIG.services.map((service) => `
+                <article class="reveal h-full bg-[#151515] border border-white/10 hover:border-[#ED1C24]/60 rounded-xl overflow-hidden flex flex-col transition-all duration-300 group">
+                  <div class="relative h-60 overflow-hidden">
+                    <img src="${service.image}" alt="${service.name}" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-black/30"></div>
+                    <span class="absolute top-4 left-4 bg-[#080808]/90 border border-white/15 text-[11px] font-bold tracking-[0.14em] uppercase text-white px-3 py-1 rounded-md">${service.category}</span>
+                  </div>
+                  <div class="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h2 class="font-display text-2xl font-extrabold uppercase tracking-tight text-white">${service.name}</h2>
+                      <p class="mt-3 text-sm sm:text-base text-[#B8B8B8] leading-relaxed">${service.shortDesc}</p>
+                      <ul class="mt-5 space-y-2 border-t border-white/10 pt-4">
+                        ${service.focusAreas.map((pt) => `
+                          <li class="flex items-center gap-2 text-xs sm:text-sm text-white/90">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#ED1C24]"></span>
+                            <span>${pt}</span>
+                          </li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                    <div class="mt-7 pt-5 border-t border-white/10 grid grid-cols-2 gap-3">
+                      <button type="button" onclick="openServiceModal('${service.id}')" class="bg-[#080808] hover:bg-white/10 border border-white/15 text-white font-display font-bold text-xs tracking-[0.12em] uppercase py-3 px-4 rounded-lg transition-colors">LEARN MORE</button>
+                      <button type="button" onclick="openTrialModal('Enquiry: ${service.name}')" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-xs tracking-[0.12em] uppercase py-3 px-4 rounded-lg transition-colors">ENQUIRE NOW</button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderReviewsPage() {
+      return `
+        <div class="pt-28 pb-24 bg-[#080808] animate-fadeUp">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 border-b border-white/10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">VERIFIED GOOGLE RATING • 4.8 / 5</span>
+                <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white">MEMBER REVIEWS & EXPERIENCES</h1>
+                <p class="mt-4 text-lg text-[#B8B8B8] max-w-3xl leading-relaxed">
+                  THE FITNESS HUB holds a 4.8 out of 5 star rating across 137 Google reviews. Read highlighted member feedback below or view every review directly on Google Maps.
+                </p>
+              </div>
+              <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-4 rounded-lg inline-flex items-center justify-center gap-2 shrink-0 shadow-[0_0_24px_rgba(237,28,36,0.35)]">
+                <span>VIEW ON GOOGLE MAPS</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              ${SITE_CONFIG.reviews.map((rev) => `
+                <div class="reveal h-full bg-[#151515] border border-white/10 hover:border-[#ED1C24]/50 rounded-xl p-8 flex flex-col justify-between transition-colors">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-[#ED1C24] text-lg">★★★★★</span>
+                      <i data-lucide="quote" class="w-6 h-6 text-white/20"></i>
+                    </div>
+                    <p class="mt-6 text-base text-white/95 leading-relaxed">“${rev.quote}”</p>
+                  </div>
+                  <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                    <div>
+                      <h2 class="font-display text-lg font-bold uppercase text-white">${rev.author}</h2>
+                      <span class="text-xs text-[#B8B8B8]">${rev.tag}</span>
+                    </div>
+                    <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-wider text-[#ED1C24] hover:underline inline-flex items-center gap-1">
+                      <span>Google Maps</span>
+                      <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-14 bg-[#151515] border border-white/10 rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div>
+                <div class="flex items-center gap-2 text-[#ED1C24]">
+                  <span>★★★★★</span>
+                  <span class="text-xs font-bold uppercase tracking-[0.16em] text-white ml-1">${SITE_CONFIG.brand.ratingText}</span>
+                </div>
+                <h3 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold uppercase text-white">WANT TO READ ALL 137 REVIEWS OR LEAVE YOUR OWN?</h3>
+                <p class="mt-2 text-sm sm:text-base text-[#B8B8B8] max-w-2xl">
+                  Open our official Google Maps listing to browse all member ratings, photos, and directions, or book a free trial session to experience the gym yourself.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-4 rounded-lg inline-flex items-center justify-center gap-2">
+                  <span>VIEW GOOGLE MAPS</span>
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button type="button" onclick="openTrialModal('Book a Free Trial Session')" class="bg-[#080808] hover:bg-white/10 border border-white/15 text-white font-display font-bold text-sm tracking-[0.12em] uppercase px-7 py-4 rounded-lg text-center">
+                  BOOK A FREE TRIAL
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderGalleryPage() {
+      const photos = SITE_CONFIG.gallery.photos;
+      return `
+        <div class="pt-28 pb-24 bg-[#080808] animate-fadeUp min-h-screen">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 border-b border-white/10">
+            <div class="flex flex-wrap items-center gap-3">
+              ${['GYM PHOTOS', 'GYM VIDEOS'].map((tab) => {
+                const active = state.galleryTab === tab;
+                return `
+                  <button type="button" onclick="setGalleryTab('${tab}')" class="font-display font-bold text-sm tracking-[0.14em] uppercase px-7 py-3.5 rounded-lg transition-all ${active ? 'bg-[#ED1C24] text-white shadow-[0_0_24px_rgba(237,28,36,0.35)]' : 'bg-[#151515] text-[#B8B8B8] hover:text-white border border-white/10'}">
+                    ${tab}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            ${state.galleryTab === 'GYM PHOTOS' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${photos.map((photo) => `
+                  <button type="button" onclick="openLightbox('${photo.id}')" aria-label="View photo fullscreen" class="reveal group relative w-full aspect-[4/3] bg-[#151515] rounded-xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]">
+                    <img src="${photo.url}" alt="Gym photo" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${SITE_CONFIG.gallery.videos.map((video) => `
+                  <button type="button" onclick="openVideoModal('${video.id}')" aria-label="Play video fullscreen" class="reveal group relative w-full aspect-[4/3] bg-[#151515] rounded-xl overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24]">
+                    <img src="${video.thumbnail}" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                      <span class="w-16 h-16 rounded-full bg-[#ED1C24] group-hover:scale-110 transition-transform flex items-center justify-center shadow-[0_0_30px_rgba(237,28,36,0.55)]">
+                        <i data-lucide="play" class="w-7 h-7 text-white fill-white ml-1"></i>
+                      </span>
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <div class="pt-28 pb-24 bg-[#080808] animate-fadeUp">
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 border-b border-white/10">
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-[#ED1C24]">GET IN TOUCH • VISIT US</span>
+            <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white">CONTACT THE FITNESS HUB</h1>
+            <p class="mt-4 text-lg text-[#B8B8B8] max-w-3xl leading-relaxed">
+              Have questions about memberships, personal training, or booking a free trial? Call us directly, send a WhatsApp message, or visit our facility.
+            </p>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <!-- Left Column: Primary Contact Info -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <a href="tel:+${SITE_CONFIG.brand.phoneRaw}" class="p-5 bg-[#151515] hover:bg-[#ED1C24] border border-white/10 hover:border-[#ED1C24] rounded-xl transition-all group">
+                    <i data-lucide="phone" class="w-6 h-6 text-[#ED1C24] group-hover:text-white mb-3"></i>
+                    <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8B8B8] group-hover:text-white/85">CLICK TO CALL</span>
+                    <span class="mt-1 block font-display text-lg font-bold text-white">${SITE_CONFIG.brand.phoneDisplay}</span>
+                  </a>
+                  <a href="${getWhatsAppUrl('Hello THE FITNESS HUB! I would like to enquire about joining the gym.')}" target="_blank" rel="noopener noreferrer" class="p-5 bg-[#151515] hover:bg-[#ED1C24] border border-white/10 hover:border-[#ED1C24] rounded-xl transition-all group">
+                    <i data-lucide="message-circle" class="w-6 h-6 text-[#ED1C24] group-hover:text-white mb-3"></i>
+                    <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8B8B8] group-hover:text-white/85">WHATSAPP US</span>
+                    <span class="mt-1 block font-display text-lg font-bold text-white">START CHAT</span>
+                  </a>
+                </div>
+
+                <div class="p-6 bg-[#151515] border border-white/10 rounded-xl">
+                  <div class="flex items-start gap-3.5">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-[#ED1C24] shrink-0 mt-1"></i>
+                    <div>
+                      <h2 class="font-display text-lg font-bold uppercase text-white">OUR LOCATION</h2>
+                      <p class="mt-2 text-sm text-[#B8B8B8] leading-relaxed">${SITE_CONFIG.brand.address}</p>
+                      <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#ED1C24] hover:underline">
+                        <span>OPEN IN GOOGLE MAPS</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-6 bg-[#151515] border border-white/10 rounded-xl">
+                  <div class="flex items-start gap-3.5">
+                    <i data-lucide="clock" class="w-5 h-5 text-[#ED1C24] shrink-0 mt-1"></i>
+                    <div class="w-full">
+                      <h2 class="font-display text-lg font-bold uppercase text-white">OPENING HOURS</h2>
+                      <div class="mt-3 space-y-2.5">
+                        ${SITE_CONFIG.brand.hours.map((slot) => `
+                          <div class="flex items-center justify-between text-sm border-b border-white/10 pb-2 last:border-none last:pb-0">
+                            <span class="text-[#B8B8B8]">${slot.days}</span>
+                            <span class="font-semibold text-white">${slot.time}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Validated Form + Google Maps Embed -->
+              <div class="lg:col-span-7 space-y-8">
+                <div class="bg-[#151515] border border-white/10 rounded-xl p-6 sm:p-8 lg:p-10">
+                  <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">SEND AN ENQUIRY</span>
+                  <h2 class="mt-2 font-display text-2xl sm:text-3xl font-extrabold uppercase text-white">MESSAGE OUR TEAM DIRECTLY</h2>
+                  <p class="mt-2 text-sm text-[#B8B8B8]">Complete the form below to send your enquiry straight to THE FITNESS HUB via WhatsApp or your email app.</p>
+
+                  <div id="contact-form-error" class="hidden mt-5 p-3.5 bg-[#ED1C24]/15 border border-[#ED1C24]/50 rounded-lg text-xs text-white"></div>
+
+                  <form onsubmit="submitContactForm(event)" class="mt-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#B8B8B8] mb-2">Full Name *</label>
+                        <input type="text" id="contact-name" placeholder="Your name" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#B8B8B8] mb-2">Phone Number *</label>
+                        <input type="tel" id="contact-phone" placeholder="Your mobile number" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-[#B8B8B8] mb-2">What Can We Help You With?</label>
+                      <select id="contact-interest" class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3.5 text-sm text-white focus:outline-none">
+                        <option value="Book a Free Trial Session">Book a Free Trial Session</option>
+                        <option value="Personal Training">Personal Training</option>
+                        <option value="Weight Training">Weight Training</option>
+                        <option value="CrossFit / HIIT Classes">CrossFit / HIIT Exercise Classes</option>
+                        <option value="Nutrition Consulting">Nutrition Consulting</option>
+                        <option value="Adult Sports">Adult Sports</option>
+                        <option value="Spa Services">Spa Services</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider text-[#B8B8B8] mb-2">Your Message *</label>
+                      <textarea rows="4" id="contact-message" placeholder="Tell us about your fitness goals or preferred time to visit..." class="w-full bg-[#080808] border border-white/15 focus:border-[#ED1C24] rounded-lg px-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                      <span class="text-xs font-semibold text-[#B8B8B8]">Send via:</span>
+                      <label class="inline-flex items-center gap-2 text-xs text-white cursor-pointer">
+                        <input type="radio" name="contactChannel" value="whatsapp" checked class="accent-[#ED1C24]" />
+                        <span>WhatsApp Instant Message</span>
+                      </label>
+                      <label class="inline-flex items-center gap-2 text-xs text-white cursor-pointer">
+                        <input type="radio" name="contactChannel" value="email" class="accent-[#ED1C24]" />
+                        <span>Email App</span>
+                      </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.14em] uppercase py-4 px-8 rounded-lg transition-all flex items-center justify-center gap-2.5 shadow-[0_0_24px_rgba(237,28,36,0.3)]">
+                      <span>SEND MESSAGE NOW</span>
+                    </button>
+                  </form>
+                </div>
+
+                <div class="bg-[#151515] border border-white/10 rounded-xl overflow-hidden">
+                  <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-[0.14em] uppercase text-white">GOOGLE MAPS LOCATION</span>
+                    <a href="${SITE_CONFIG.brand.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#ED1C24] hover:underline flex items-center gap-1">
+                      <span>Directions</span>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                  <div class="h-72 w-full bg-[#080808]">
+                    <iframe title="THE FITNESS HUB Location Map" src="${SITE_CONFIG.brand.googleMapsEmbedUrl}" class="w-full h-full border-0 grayscale contrast-125 opacity-90" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       INTERACTIVE HANDLERS
+       ======================================================================== */
+    function selectHeroGoal(idx) {
+      state.heroGoalIndex = idx;
+      renderApp();
+    }
+
+    function setGalleryTab(tab) {
+      state.galleryTab = tab;
+      state.gallerySubFilter = 'ALL';
+      renderApp();
+    }
+
+    function setGallerySubFilter(filter) {
+      state.gallerySubFilter = filter;
+      renderApp();
+    }
+
+    function openTrialModal(subject) {
+      const modal = document.getElementById('trial-modal');
+      document.getElementById('modal-title').textContent = subject || 'BOOK YOUR FREE TRIAL';
+      document.getElementById('modal-error').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeTrialModal() {
+      const modal = document.getElementById('trial-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitTrialModal(e) {
+      e.preventDefault();
+      const name = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+      const goal = document.getElementById('modal-goal').value;
+      const time = document.getElementById('modal-time').value;
+      const subject = document.getElementById('modal-title').textContent;
+      const errBox = document.getElementById('modal-error');
+
+      if (!name || phone.length < 8) {
+        errBox.textContent = 'Please enter your name and a valid mobile number so our team can reach you.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const msg = `Hello THE FITNESS HUB!\n\nEnquiry: ${subject}\nName: ${name}\nPhone: ${phone}\nPrimary Interest: ${goal}\nPreferred Slot: ${time}\n\nPlease share available slots.`;
+      window.open(getWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+      closeTrialModal();
+    }
+
+    function openServiceModal(serviceId) {
+      const service = SITE_CONFIG.services.find((s) => s.id === serviceId);
+      if (!service) return;
+      const modal = document.getElementById('service-modal');
+      const content = document.getElementById('service-modal-content');
+      content.innerHTML = `
+        <button type="button" onclick="closeServiceModal()" aria-label="Close service details" class="absolute top-4 right-4 z-10 p-2 bg-[#080808]/90 text-white hover:text-[#ED1C24] rounded-lg border border-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="h-64 relative">
+          <img src="${service.image}" alt="${service.name}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/40 to-transparent"></div>
+          <div class="absolute bottom-4 left-6">
+            <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#ED1C24]">${service.category}</span>
+            <h3 class="font-display text-3xl font-extrabold uppercase text-white">${service.name}</h3>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8">
+          <p class="text-base text-[#B8B8B8] leading-relaxed">${service.fullDesc}</p>
+          <div class="mt-6">
+            <h4 class="text-xs font-bold tracking-[0.16em] uppercase text-white mb-3">KEY FOCUS AREAS</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${service.focusAreas.map((area) => `<div class="p-3 bg-[#080808] border border-white/10 rounded-lg text-xs text-white/90 font-medium">${area}</div>`).join('')}
+            </div>
+          </div>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="closeServiceModal(); openTrialModal('Enquiry: ${service.name}');" class="flex-1 bg-[#ED1C24] hover:bg-[#c8141b] text-white font-display font-bold text-sm tracking-[0.12em] uppercase py-3.5 px-6 rounded-lg text-center">
+              ENQUIRE ABOUT ${service.name.toUpperCase()}
+            </button>
+            <a href="${getWhatsAppUrl(`Hello THE FITNESS HUB! I would like to enquire about your ${service.name} service.`)}" target="_blank" rel="noopener noreferrer" class="bg-[#080808] hover:bg-white/5 border border-white/15 text-white font-semibold text-sm py-3.5 px-6 rounded-lg flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#ED1C24]"></i>
+              <span>WHATSAPP DESK</span>
+            </a>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openLightbox(photoId) {
+      const photo = SITE_CONFIG.gallery.photos.find((p) => p.id === photoId);
+      if (!photo) return;
+      const modal = document.getElementById('lightbox-modal');
+      const content = document.getElementById('lightbox-content');
+      content.className = 'relative w-screen h-screen max-w-none bg-black border-0 rounded-none overflow-hidden flex items-center justify-center';
+      content.innerHTML = `
+        <button type="button" onclick="closeLightbox()" aria-label="Close image preview" class="absolute top-4 right-4 z-20 p-3 bg-black/70 text-white hover:text-[#ED1C24] rounded-full border border-white/20">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img src="${photo.url}" alt="Gym photo" class="w-full h-full object-contain bg-black" />
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openVideoModal(videoId) {
+      const video = SITE_CONFIG.gallery.videos.find((v) => v.id === videoId);
+      if (!video) return;
+      const modal = document.getElementById('video-modal');
+      const content = document.getElementById('video-modal-content');
+      content.className = 'relative w-screen h-screen max-w-none bg-black border-0 rounded-none overflow-hidden flex items-center justify-center';
+      content.innerHTML = `
+        <button type="button" onclick="closeVideoModal()" aria-label="Close video player" class="absolute top-4 right-4 z-20 p-3 bg-black/70 text-white hover:text-[#ED1C24] rounded-full border border-white/20">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <video src="${video.videoUrl}" poster="${video.thumbnail}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      const content = document.getElementById('video-modal-content');
+      const player = content.querySelector('video');
+      if (player) player.pause();
+      content.innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+        closeVideoModal();
+      }
+    });
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const phone = document.getElementById('contact-phone').value.trim();
+      const interest = document.getElementById('contact-interest').value;
+      const message = document.getElementById('contact-message').value.trim();
+      const channel = document.querySelector('input[name="contactChannel"]:checked').value;
+      const errBox = document.getElementById('contact-form-error');
+
+      if (!name || phone.length < 8 || !message) {
+        errBox.textContent = 'Please fill in your name, a valid phone number, and your message.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      const formattedText = `Hello THE FITNESS HUB!\n\nName: ${name}\nPhone: ${phone}\nTopic: ${interest}\nMessage: ${message}`;
+
+      if (channel === 'whatsapp') {
+        window.open(getWhatsAppUrl(formattedText), '_blank', 'noopener,noreferrer');
+      } else {
+        const subject = encodeURIComponent(`Website Enquiry: ${interest} - ${name}`);
+        window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(formattedText)}`;
+      }
+    }
+
+    function setupScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      els.forEach((el) => observer.observe(el));
+    }
+
+    function renderApp() {
+      renderNavigation();
+      const root = document.getElementById('app-root');
+
+      const titles = {
+        '/': 'THE FITNESS HUB by AVM FITNESS GROUP | Transform Your Body in Kurla, Mumbai',
+        '/about': 'About Us | THE FITNESS HUB by AVM FITNESS GROUP',
+        '/services': 'Services — Weight Training, CrossFit, HIIT & Spa | THE FITNESS HUB',
+        '/reviews': 'Member Reviews & Google Rating | THE FITNESS HUB',
+        '/gallery': 'Gallery — Photos & Videos | THE FITNESS HUB',
+        '/contact': 'Contact & Location | THE FITNESS HUB'
+      };
+      document.title = titles[state.route] || titles['/'];
+
+      switch (state.route) {
+        case '/about':
+          root.innerHTML = renderAboutPage();
+          break;
+        case '/services':
+          root.innerHTML = renderServicesPage();
+          break;
+        case '/reviews':
+          root.innerHTML = renderReviewsPage();
+          break;
+        case '/gallery':
+          root.innerHTML = renderGalleryPage();
+          break;
+        case '/contact':
+          root.innerHTML = renderContactPage();
+          break;
+        case '/':
+        default:
+          root.innerHTML = renderHomePage();
+          break;
+      }
+
+      lucide.createIcons();
+      setupScrollReveals();
+    }
+
+    window.addEventListener('hashchange', () => {
+      state.route = normalizeRoute(window.location.hash);
+      renderApp();
+    });
+
+    let lastHeaderScrollY = window.scrollY;
+    let headerScrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (headerScrollTicking) return;
+      headerScrollTicking = true;
+      window.requestAnimationFrame(() => {
+        const header = document.getElementById('main-header');
+        if (!header) { headerScrollTicking = false; return; }
+        const currentY = window.scrollY;
+        const drawer = document.getElementById('mobile-drawer');
+        const mobileMenuOpen = drawer && !drawer.classList.contains('hidden');
+
+        if (currentY > 24) {
+          header.classList.add('bg-[#080808]/95', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-3', 'shadow-2xl');
+          header.classList.remove('bg-gradient-to-b', 'py-4');
+        } else {
+          header.classList.remove('bg-[#080808]/95', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-3', 'shadow-2xl');
+          header.classList.add('bg-gradient-to-b', 'py-4');
+        }
+
+        // Hide the navigation while moving down; reveal it as soon as the visitor scrolls up.
+        if (mobileMenuOpen || currentY <= 24 || currentY < lastHeaderScrollY - 4) {
+          header.style.transform = 'translateY(0)';
+          header.style.pointerEvents = 'auto';
+        } else if (currentY > lastHeaderScrollY + 4 && currentY > 100) {
+          header.style.transform = 'translateY(-110%)';
+          header.style.pointerEvents = 'none';
+        }
+        lastHeaderScrollY = currentY;
+        headerScrollTicking = false;
+      });
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      state.route = normalizeRoute(window.location.hash || window.location.pathname);
+      renderApp();
+    });
+  </script>
+</body>
+</html>
